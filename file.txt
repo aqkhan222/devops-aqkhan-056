@@ -1,0 +1,58 @@
+# ===== STEP 1: Git Repo Setup (sirf pehli baar) =====
+
+git init
+# Agar repo pehle se init nahi hai
+
+git add index.html
+# index.html ko staging area mein add karta hai
+
+git commit -m "Initial commit: add HTML page"
+# Pehla commit save karta hai
+
+git branch -M main
+# Default branch ka naam "main" set karta hai
+
+git remote add origin https://github.com/<your-username>/devops-assignment.git
+# GitHub repo se link karta hai (sirf ek baar)
+
+git push -u origin main
+# main branch ko GitHub pe push karta hai
+
+
+# ===== STEP 2: Feature Branch (Git Flow dikhane ke liye) =====
+
+git checkout -b feature-update
+# Naya branch banata hai aur usme switch kar deta hai
+# (yahan index.html mein chota change karo, e.g. styling)
+
+git add .
+# Changed files ko stage karta hai
+
+git commit -m "Update styling"
+# Feature branch pe commit karta hai
+
+git push -u origin feature-update
+# Feature branch ko GitHub pe push karta hai
+# Iske baad GitHub website pe jaake Pull Request banao aur main mein merge karo
+
+
+# ===== STEP 3: Docker Build & Run (Docker Desktop khula/running hona chahiye) =====
+
+docker build -t devops-app .
+# Dockerfile se image banata hai (naam: devops-app)
+# Yeh tab chalao jab Dockerfile aur index.html same folder mein ho
+
+docker run -d -p 8080:80 devops-app
+# Image se container chalata hai, port 8080 pe
+# -d matlab background mein chalega
+
+# Iske baad browser mein check karo:
+# http://localhost:8080
+
+
+# ===== STEP 4: Future updates push karne ke liye (jab bhi koi change karo) =====
+
+git add .
+git commit -m "Update message yahan likho"
+git push
+# Yeh teen commands tab chalao jab bhi koi naya change karna ho aur GitHub pe bhejna ho
